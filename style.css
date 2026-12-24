@@ -1,0 +1,283 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0d0d0d; color: #e4e4e7; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; }
+[hidden] { display: none !important; }
+:root {
+  --tool-card-bg: #161616;
+  --tool-border: rgba(255,255,255,0.08);
+  --tool-input-bg: #0d0d0d;
+  --tool-text: #e4e4e7;
+  --tool-muted: #a1a1aa;
+  --tool-accent: #16a34a;
+  --tool-accent-hover: #15803d;
+  --tool-result-bg: rgba(22,163,74,0.08);
+  --tool-result-border: rgba(22,163,74,0.22);
+}
+
+.tool-section {
+  padding: 60px 20px 90px;
+}
+
+.tool-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--tool-card-bg);
+  border: 1px solid var(--tool-border);
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.tool-card h1 {
+  font-size: 1.6rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.tool-lead {
+  color: var(--tool-muted);
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+/* =========================
+   CAMPOS
+========================= */
+
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.tool-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tool-muted);
+}
+
+.tool-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--tool-border);
+  background: var(--tool-input-bg);
+  color: var(--tool-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.tool-input:focus {
+  outline: none;
+  border-color: var(--tool-accent);
+}
+
+.tool-input::placeholder {
+  color: var(--tool-muted);
+}
+
+/* select precisa de um pouco mais de padding à direita pra não colar na seta nativa */
+select.tool-input {
+  padding-right: 30px;
+}
+
+/* =========================
+   BOTÃO DE AÇÃO
+========================= */
+
+.tool-btn {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--tool-accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.tool-btn:hover { background: var(--tool-accent-hover); }
+.tool-btn:active { transform: scale(0.98); }
+
+/* =========================
+   RESULTADO
+========================= */
+
+.tool-result {
+  margin-top: 22px;
+  padding: 18px 18px;
+  border-radius: 12px;
+  background: var(--tool-result-bg);
+  border: 1px solid var(--tool-result-border);
+  text-align: left;
+}
+
+.tool-result p {
+  color: var(--tool-text);
+  font-size: 0.92rem;
+  margin: 6px 0;
+}
+
+.tool-result strong,
+.tool-result span:not(.tool-result-label) {
+  color: var(--tool-accent);
+  font-weight: 700;
+}
+
+.tool-result h2 {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 10px 0 4px;
+}
+
+.tool-result:empty { display: none; }
+
+/* =========================
+   BOTÃO SECUNDÁRIO (outline)
+========================= */
+
+.tool-btn-outline {
+  padding: 13px 20px;
+  border: 1px solid var(--tool-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tool-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tool-btn-outline:hover {
+  border-color: var(--tool-accent);
+  color: var(--tool-accent);
+}
+
+/* Linha com vários botões lado a lado (ex.: Iniciar/Pausar/Resetar) */
+.tool-buttons-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.tool-buttons-row .tool-btn,
+.tool-buttons-row .tool-btn-outline {
+  flex: 1;
+  min-width: 90px;
+}
+
+/* =========================
+   CHECKBOX / RANGE
+   accent-color já tinge nativamente o thumb/trilho/marca de check em
+   todos os browsers modernos — sem precisar recriar aparência manual.
+========================= */
+
+.tool-card input[type="checkbox"],
+.tool-card input[type="radio"] {
+  accent-color: var(--tool-accent);
+  width: 16px;
+  height: 16px;
+}
+
+.tool-card input[type="range"].tool-input {
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--tool-accent);
+  height: 20px;
+}
+
+.tool-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  text-align: left;
+}
+
+.tool-checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--tool-text);
+}
+
+.tool-range-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: var(--tool-muted);
+  font-weight: 600;
+}
+
+.tool-range-row span {
+  color: var(--tool-accent);
+  font-weight: 700;
+}
+
+/* =========================
+   TELAS PEQUENAS
+========================= */
+
+@media (max-width: 480px) {
+  .tool-section { padding: 40px 16px 70px; }
+  .tool-card { padding: 24px 18px; border-radius: 14px; }
+  .tool-card h1 { font-size: 1.3rem; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.sal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 6px; }
+.sal-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sal-campo label { font-size: 0.85rem; opacity: 0.85; }
+.sal-campo small { font-size: 0.75rem; opacity: 0.6; line-height: 1.4; }
+.sal-campo .tool-input { margin: 0; }
+
+.sal-mais { margin: 14px 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; }
+.sal-mais summary { cursor: pointer; font-size: 0.9rem; opacity: 0.9; }
+.sal-mais[open] summary { margin-bottom: 12px; }
+.sal-check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.85rem; cursor: pointer; }
+
+.sal-vazio { margin: 14px 0 0; font-size: 0.9rem; opacity: 0.65; }
+/* [hidden] perde para display de autor: reforçar onde a classe define display */
+.sal-vazio[hidden], .resultado-salario[hidden], .sal-aviso[hidden], .sal-barra[hidden],
+.sal-tabela tr[hidden] { display: none; }
+
+.resultado-salario > h2 { font-size: 1.5rem; margin: 0 0 4px; }
+.resultado-salario > h2 span { color: #4ade80; }
+.sal-pct { margin: 0 0 14px; font-size: 0.9rem; opacity: 0.8; }
+.sal-aviso { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: rgba(239,68,68,0.12); color: #fca5a5; font-size: 0.85rem; }
+
+.sal-barra { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(255,255,255,0.08); margin-bottom: 8px; }
+.sal-seg { display: block; height: 100%; }
+.sal-seg-liquido { background: #16a34a; }
+.sal-seg-inss { background: #3b82f6; }
+.sal-seg-irrf { background: #f59e0b; }
+.sal-seg-outros { background: #9ca3af; }
+.sal-legenda { display: flex; flex-wrap: wrap; gap: 14px; list-style: none; padding: 0; margin: 0 0 16px; font-size: 0.78rem; opacity: 0.8; }
+.sal-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+
+.sal-tabela { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.sal-tabela th, .sal-tabela td { padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: left; font-weight: 400; }
+.sal-tabela td { text-align: right; white-space: nowrap; }
+.sal-tabela th small { opacity: 0.6; font-size: 0.75rem; margin-left: 4px; }
+.sal-tabela .sal-total th, .sal-tabela .sal-total td { font-weight: 600; border-bottom-color: rgba(255,255,255,0.18); }
+.sal-base { margin: 14px 0; }
+.sal-base summary { cursor: pointer; font-size: 0.9rem; margin-bottom: 8px; }
+.sal-nota { font-size: 0.8rem; opacity: 0.7; line-height: 1.5; margin: 8px 0 0; }
+
+.sal-tabelas-secao { padding: 10px 0 30px; }
+.sal-tabelas-secao h2 { font-size: 1.2rem; margin-bottom: 6px; }
+.sal-tabelas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 14px; }
+.sal-tabela-ref th, .sal-tabela-ref td { text-align: left; white-space: normal; }
+.sal-tabela-ref thead th { font-weight: 600; font-size: 0.8rem; opacity: 0.8; }
+
+@media (max-width: 640px) {
+  .sal-grid, .sal-tabelas-grid { grid-template-columns: 1fr; }
+}
+.sal-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }

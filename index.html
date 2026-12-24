@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Salário líquido CLT 2026</title>
+  <meta name="description" content="Calculadora de salário líquido com INSS, IRRF e a redução da Lei 15.270.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-content">
+    <section class="salario-section tool-section">
+      <div class="salario-box tool-card">
+        <h1>Calculadora Salário Líquido CLT</h1>
+        <p class="tool-lead">Descubra quanto cai na conta: salário bruto menos INSS, IRRF e seus descontos, com as tabelas de 2026.</p>
+        <p class="tool-lead">
+          O resultado aparece enquanto você digita. Tabelas de INSS e IRRF de 2026, já com a redução da Lei 15.270.
+        </p>
+        <form id="formSalario" novalidate onsubmit="return false">
+          <div class="sal-grid">
+            <div class="sal-campo">
+              <label for="salarioBruto">Salário bruto mensal (R$)</label>
+              <input type="text" inputmode="decimal" id="salarioBruto" placeholder="Ex.: 4.000,00" class="tool-input" autocomplete="off">
+            </div>
+            <div class="sal-campo">
+              <label for="dependentes">Dependentes (para o IRRF)</label>
+              <input type="number" id="dependentes" value="0" min="0" max="20" step="1" inputmode="numeric" class="tool-input">
+            </div>
+          </div>
+          <div class="sal-grid">
+            <div class="sal-campo">
+              <label for="horasExtras">Horas extras no mês</label>
+              <input type="text" inputmode="decimal" id="horasExtras" placeholder="0" class="tool-input" autocomplete="off">
+            </div>
+            <div class="sal-campo">
+              <label for="adicionalHE">Adicional das horas extras</label>
+              <select id="adicionalHE" class="tool-input">
+                <option value="50">50% (dias úteis)</option>
+                <option value="100">100% (domingos e feriados)</option>
+              </select>
+            </div>
+          </div>
+          <details class="sal-mais">
+            <summary>Mais descontos e ajustes (vale-transporte, planos, pensão…)</summary>
+            <div class="sal-grid">
+              <div class="sal-campo">
+                <label for="vt">Vale-transporte (R$)</label>
+                <input type="text" inputmode="decimal" id="vt" placeholder="0,00" class="tool-input" autocomplete="off">
+              </div>
+              <div class="sal-campo">
+                <label for="va">Vale-alimentação / refeição (R$)</label>
+                <input type="text" inputmode="decimal" id="va" placeholder="0,00" class="tool-input" autocomplete="off">
+              </div>
+              <div class="sal-campo">
+                <label for="planoSaude">Plano de saúde (R$)</label>
+                <input type="text" inputmode="decimal" id="planoSaude" placeholder="0,00" class="tool-input" autocomplete="off">
+              </div>
+              <div class="sal-campo">
+                <label for="planoOdonto">Plano odontológico (R$)</label>
+                <input type="text" inputmode="decimal" id="planoOdonto" placeholder="0,00" class="tool-input" autocomplete="off">
+              </div>
+              <div class="sal-campo">
+                <label for="sindicato">Contribuição sindical (R$)</label>
+                <input type="text" inputmode="decimal" id="sindicato" placeholder="0,00" class="tool-input" autocomplete="off">
+              </div>
+              <div class="sal-campo">
+                <label for="pensao">Pensão alimentícia (R$)</label>
+                <input type="text" inputmode="decimal" id="pensao" placeholder="0,00" class="tool-input" autocomplete="off">
+                <small>Por decisão judicial; abate a base do IRRF.</small>
+              </div>
+              <div class="sal-campo">
+                <label for="jornada">Jornada mensal (horas)</label>
+                <input type="number" id="jornada" value="220" min="1" max="300" step="1" inputmode="numeric" class="tool-input">
+                <small>220 h é a jornada de 44 h semanais; serve para calcular a hora extra.</small>
+              </div>
+            </div>
+            <label class="sal-check">
+              <input type="checkbox" id="vtAuto">
+              Descontar o vale-transporte em até 6% do salário
+            </label>
+          </details>
+          <button type="button" id="calcular" class="tool-btn">Calcular</button>
+        </form>
+        <p id="salarioVazio" class="sal-vazio">Digite o salário bruto para ver o resultado.</p>
+        <div class="resultado-salario tool-result" id="resultadoSalario" hidden aria-live="polite">
+          <h2>Salário líquido: <span id="liquido">R$ 0,00</span></h2>
+          <p class="sal-pct" id="pctLiquido"></p>
+          <p class="sal-aviso" id="avisoNegativo" role="alert" hidden>Os descontos informados passam do salário bruto. Confira os valores.</p>
+          <div class="sal-barra" id="salBarra" role="img" aria-label="">
+            <span class="sal-seg sal-seg-liquido" id="segLiquido"></span>
+            <span class="sal-seg sal-seg-inss" id="segInss"></span>
+            <span class="sal-seg sal-seg-irrf" id="segIrrf"></span>
+            <span class="sal-seg sal-seg-outros" id="segOutros"></span>
+          </div>
+          <ul class="sal-legenda" aria-hidden="true">
+            <li><i class="sal-seg-liquido"></i>Líquido</li>
+            <li><i class="sal-seg-inss"></i>INSS</li>
+            <li><i class="sal-seg-irrf"></i>IRRF</li>
+            <li><i class="sal-seg-outros"></i>Outros</li>
+          </ul>
+          <table class="sal-tabela">
+            <caption class="sr-only">Detalhamento do cálculo</caption>
+            <tbody>
+              <tr><th scope="row">Salário bruto</th><td id="rBruto"></td></tr>
+              <tr id="linhaHE" hidden><th scope="row">Horas extras</th><td id="rHE"></td></tr>
+              <tr class="sal-total"><th scope="row">Total de proventos</th><td id="rProventos"></td></tr>
+              <tr><th scope="row">INSS <small id="inssAliq"></small></th><td>− <strong id="inss"></strong></td></tr>
+              <tr><th scope="row">IRRF <small id="irrfAliq"></small></th><td>− <strong id="irrf"></strong></td></tr>
+              <tr id="linhaPensao" hidden><th scope="row">Pensão alimentícia</th><td id="rPensao"></td></tr>
+              <tr><th scope="row">Outros descontos</th><td>− <strong id="outros"></strong></td></tr>
+              <tr class="sal-total"><th scope="row">Total de descontos</th><td id="rDescontos"></td></tr>
+            </tbody>
+          </table>
+          <details class="sal-base">
+            <summary>Como chegamos no IRRF</summary>
+            <table class="sal-tabela">
+              <caption class="sr-only">Base de cálculo do IRRF</caption>
+              <tbody>
+                <tr><th scope="row">Rendimentos tributáveis</th><td id="bProventos"></td></tr>
+                <tr><th scope="row">Dedução aplicada <small id="bTipo"></small></th><td>− <span id="bDeducao"></span></td></tr>
+                <tr class="sal-total"><th scope="row">Base de cálculo do IRRF</th><td id="bBase"></td></tr>
+                <tr><th scope="row">Imposto pela tabela <small id="bFaixa"></small></th><td id="bImposto"></td></tr>
+                <tr><th scope="row">Redução da Lei 15.270</th><td>− <span id="bReducao"></span></td></tr>
+                <tr class="sal-total"><th scope="row">IRRF a pagar</th><td id="bIrrf"></td></tr>
+              </tbody>
+            </table>
+            <p class="sal-nota">A dedução é a maior entre INSS + dependentes + pensão e o desconto simplificado mensal.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="sal-tabelas-secao" aria-labelledby="tabelas-salario">
+      <div class="sal-container">
+        <h2 id="tabelas-salario">Tabelas de INSS e IRRF usadas no cálculo (<span id="tabAno">2026</span>)</h2>
+        <p class="sal-nota">As faixas abaixo são as mesmas que a calculadora aplica; elas vêm de um único arquivo de tabelas, atualizado todo ano.</p>
+        <div class="sal-tabelas-grid">
+          <div>
+            <h3>INSS (empregado)</h3>
+            <table class="sal-tabela sal-tabela-ref" id="tabelaInss">
+              <thead><tr><th scope="col">Salário de contribuição</th><th scope="col">Alíquota</th><th scope="col">Parcela a deduzir</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="sal-nota" id="notaInss"></p>
+          </div>
+          <div>
+            <h3>IRRF (base de cálculo mensal)</h3>
+            <table class="sal-tabela sal-tabela-ref" id="tabelaIrrf">
+              <thead><tr><th scope="col">Base de cálculo</th><th scope="col">Alíquota</th><th scope="col">Parcela a deduzir</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="sal-nota" id="notaIrrf"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="numeros-br.js"></script>
+  <script src="tabelas-clt.js"></script>
+  <script src="salario-calculo.js"></script>
+  <script src="salario.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "name": "salario-liquido-clt",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
